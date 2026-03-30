@@ -41,16 +41,16 @@ const itemVariants = {
 
 const TrustBar = () => {
   return (
-    <section className="relative -mt-24 z-30 pb-12">
+    <section className="relative -mt-20 max-[769px]:-mt-14 max-[426px]:-mt-14 z-30">
       <div className="container-custom">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="glass-card-elevated p-6 sm:p-8"
+          className="glass-card-elevated p-6 max-[376px]:p-2 max-[321px]:p-0 sm:p-8"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-[376px]:gap-2">
             {trustItems.map((item, index) => (
               <motion.div
                 key={item.title}
@@ -59,10 +59,10 @@ const TrustBar = () => {
                 className="flex items-start gap-4 p-4 rounded-xl hover:bg-sage/10 transition-colors"
               >
                 <div className="w-12 h-12 rounded-xl bg-sage/20 flex items-center justify-center shrink-0">
-                  <item.icon className="w-6 h-6 text-sage-dark" />
+                  <item.icon className="w-6 h-6 text-[#008B45]" />
                 </div>
                 <div>
-                  <h3 className="font-heading font-semibold text-foreground mb-1">
+                  <h3 className="font-heading font-semibold text-[#008B45] mb-1">
                     {item.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">

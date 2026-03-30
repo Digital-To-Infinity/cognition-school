@@ -1,14 +1,13 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Brain, Users, Palette, TreeDeciduous } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 const programs = [
   {
     title: "Play Group",
     age: "1.5 - 2.5 years",
     icon: TreeDeciduous,
-    color: "bg-sage/20 text-sage-dark",
+    color: "bg-sage/20 text-[#008B45]",
     milestones: [
       "Sensory exploration & discovery",
       "First social interactions",
@@ -20,7 +19,7 @@ const programs = [
     title: "Nursery",
     age: "2.5 - 3.5 years",
     icon: Palette,
-    color: "bg-gold/20 text-gold",
+    color: "bg-sage/20 text-[#008B45]",
     milestones: [
       "Creative expression through art",
       "Pre-literacy & numeracy concepts",
@@ -32,7 +31,7 @@ const programs = [
     title: "Junior KG",
     age: "3.5 - 4.5 years",
     icon: Users,
-    color: "bg-secondary/30 text-sage-dark",
+    color: "bg-sage/20 text-[#008B45]",
     milestones: [
       "Reading readiness & phonics",
       "Mathematical thinking",
@@ -44,7 +43,7 @@ const programs = [
     title: "Senior KG",
     age: "4.5 - 5.5 years",
     icon: Brain,
-    color: "bg-primary/10 text-primary",
+    color: "bg-sage/20 text-[#008B45]",
     milestones: [
       "School readiness mastery",
       "Critical thinking skills",
@@ -56,7 +55,7 @@ const programs = [
 
 const ProgramsOverview = () => {
   return (
-    <section className="section-padding bg-background">
+    <section className="bg-background py-20">
       <div className="container-custom">
         {/* Section Header */}
         <motion.div
@@ -66,15 +65,15 @@ const ProgramsOverview = () => {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <span className="inline-block text-sm font-semibold text-accent uppercase tracking-wider mb-4">
+          <span className="inline-block text-sm font-semibold text-[#FFC20E] uppercase tracking-wider mb-4">
             Age-Appropriate Learning
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Programs Designed for{" "}
-            <span className="text-primary">Every Milestone</span>
+          <h2 className="font-heading text-6xl max-[769px]:text-5xl max-[426px]:text-3xl max-[321px]:text-2xl font-bold text-foreground mb-6 max-[426px]:mb-4">
+            Programs Designed for{" "} <br />
+            <span className="text-[#F7941E] leading-tight">Every Milestone</span>
           </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            Our research-backed curriculum focuses on developmental milestones, 
+          <p className="text-muted-foreground text-lg max-[426px]:text-base max-[321px]:text-sm leading-relaxed">
+            Our research-backed curriculum focuses on developmental milestones,
             ensuring each child progresses at their optimal pace.
           </p>
         </motion.div>
@@ -88,8 +87,10 @@ const ProgramsOverview = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="glass-card program-card p-6 group"
+              className="glass-card-elevated p-8 group relative overflow-hidden flex flex-col h-full"
             >
+              {/* Decorative gradient blob */}
+              <div className={`absolute -right-10 -top-10 w-32 h-32 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors pointer-events-none`} />
               {/* Icon */}
               <div className={`w-14 h-14 rounded-2xl ${program.color} flex items-center justify-center mb-6 transition-transform group-hover:scale-110`}>
                 <program.icon className="w-7 h-7" />
@@ -99,26 +100,28 @@ const ProgramsOverview = () => {
               <h3 className="font-heading text-xl font-bold text-foreground mb-1">
                 {program.title}
               </h3>
-              <p className="text-sm text-accent font-medium mb-6">{program.age}</p>
+              <p className="text-sm text-[#FFC20E] font-medium mb-6">{program.age}</p>
 
               {/* Milestones */}
-              <ul className="space-y-3 mb-6">
+              <ul className="space-y-3 mb-8 flex-grow">
                 {program.milestones.map((milestone) => (
-                  <li key={milestone} className="flex items-start gap-3 text-sm text-muted-foreground">
-                    <span className="w-1.5 h-1.5 rounded-full bg-sage shrink-0 mt-2" />
+                  <li key={milestone} className="flex items-start gap-3 text-sm text-foreground">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#008B45] shrink-0 mt-2" />
                     {milestone}
                   </li>
                 ))}
               </ul>
 
               {/* Link */}
-              <Link
-                to="/programs"
-                className="inline-flex items-center text-sm font-medium text-primary hover:text-accent transition-colors group/link"
-              >
-                Learn More
-                <ArrowRight className="ml-2 w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-              </Link>
+              <div className="mt-auto">
+                <Link
+                  to="/programs"
+                  className="inline-flex items-center text-sm font-medium text-primary hover:text-[#FFC20E] transition-colors group/link"
+                >
+                  Learn More
+                  <ArrowRight className="ml-2 w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
+                </Link>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -131,16 +134,20 @@ const ProgramsOverview = () => {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="text-center mt-16"
         >
-          <Button
-            asChild
-            size="lg"
-            className="bg-primary text-primary-foreground hover:bg-navy-light font-semibold px-8"
-          >
-            <Link to="/programs">
-              View Complete Curriculum
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Link>
-          </Button>
+          <Link to="/programs">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="group relative inline-flex items-center justify-center overflow-hidden bg-[#E31E24] text-white font-bold max-[321px]:font-normal py-4 px-10 max-[321px]:px-6 max-[321px]:text-sm rounded-full shadow-lg transition-all duration-300 ease-out hover:shadow-2xl"
+            >
+              <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+
+              <span className="relative flex items-center gap-2">
+                View Complete Curriculum
+                <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-2" />
+              </span>
+            </motion.button>
+          </Link>
         </motion.div>
       </div>
     </section>

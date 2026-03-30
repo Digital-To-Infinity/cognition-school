@@ -2,12 +2,14 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import logo from "@/assets/cognition-logo.png";
 
 const navLinks = [
   { name: "Home", path: "/" },
-  { name: "About Us", path: "/about" },
+  { name: "About", path: "/about" },
   { name: "Programs", path: "/programs" },
+  { name: "Admissions", path: "/admission" },
+  { name: "Gallery", path: "/gallery" },
   { name: "Management", path: "/management" },
   { name: "Contact", path: "/contact" },
 ];
@@ -19,7 +21,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 0);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -34,22 +36,12 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "glass-navbar py-3" : "bg-transparent py-5"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 glass-navbar ${isScrolled ? "py-2 shadow-md" : "py-4"}`}
     >
       <div className="container-custom flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground font-heading font-bold text-lg">LE</span>
-          </div>
-          <div className="hidden sm:block">
-            <h1 className="font-heading font-bold text-lg text-primary leading-tight">
-              Little Explorers
-            </h1>
-            <p className="text-xs text-muted-foreground -mt-0.5">Academy</p>
-          </div>
+          <img src={logo} alt="Cognition School" className="h-14 w-auto object-contain" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -58,17 +50,16 @@ const Navbar = () => {
             <Link
               key={link.path}
               to={link.path}
-              className={`relative text-sm font-medium transition-colors duration-200 ${
-                location.pathname === link.path
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-primary"
-              }`}
+              className={`relative text-base font-medium transition-colors duration-200 ${location.pathname === link.path
+                ? "text-[#E31E24]"
+                : "text-muted-black hover:text-[#E31E24]"
+                }`}
             >
               {link.name}
               {location.pathname === link.path && (
                 <motion.div
                   layoutId="activeNav"
-                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accent rounded-full"
+                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#E31E24] rounded-full"
                 />
               )}
             </Link>
@@ -77,18 +68,17 @@ const Navbar = () => {
 
         {/* CTA Button */}
         <div className="hidden lg:block">
-          <Button
-            asChild
-            className="bg-accent text-accent-foreground hover:bg-gold-light font-semibold px-6 btn-glow animate-glow-pulse"
+          <button
+            className="bg-[#E31E24] text-white font-medium px-6 py-2 rounded-md btn-glow animate-glow-pulse"
           >
             <Link to="/contact">Enroll Now</Link>
-          </Button>
+          </button>
         </div>
 
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden p-2 text-primary"
+          className="lg:hidden p-2 text-black"
           aria-label="Toggle menu"
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -103,7 +93,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden glass-navbar border-t border-white/20 mt-3"
+            className="lg:hidden glass-navbar border-t border-white/20 mt-3 max-h-[85vh] overflow-y-auto"
           >
             <nav className="container-custom py-6 flex flex-col gap-4">
               {navLinks.map((link, index) => (
@@ -115,11 +105,10 @@ const Navbar = () => {
                 >
                   <Link
                     to={link.path}
-                    className={`block py-2 text-base font-medium transition-colors ${
-                      location.pathname === link.path
-                        ? "text-primary"
-                        : "text-muted-foreground"
-                    }`}
+                    className={`block py-2 text-base font-medium transition-colors ${location.pathname === link.path
+                      ? "text-[#E31E24]"
+                      : "text-muted-black"
+                      }`}
                   >
                     {link.name}
                   </Link>
@@ -131,12 +120,11 @@ const Navbar = () => {
                 transition={{ delay: 0.5 }}
                 className="pt-4"
               >
-                <Button
-                  asChild
-                  className="w-full bg-accent text-accent-foreground hover:bg-gold-light font-semibold btn-glow"
+                <button
+                  className="w-full bg-[#E31E24] text-white font-medium px-6 py-2 rounded-md btn-glow animate-glow-pulse"
                 >
                   <Link to="/contact">Enroll Now</Link>
-                </Button>
+                </button>
               </motion.div>
             </nav>
           </motion.div>
